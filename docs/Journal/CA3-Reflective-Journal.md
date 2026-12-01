@@ -94,7 +94,9 @@ Android Developers (2026b) *Adaptive icons*. Available at: https://developer.and
 
 Anthropic (2026) *Claude* [AI assistant]. Available at: https://claude.ai (Accessed: 1 December 2026).
 
-ambientCG (2026) *Tiles074* [CC0 texture]. Available at: https://ambientcg.com (Accessed: 10 November 2026).
+ambientCG (2026a) *Tiles010* [CC0 texture]. Available at: https://ambientcg.com/view?id=Tiles010 (Accessed: 1 December 2026).
+
+ambientCG (2026b) *Tiles074* [CC0 texture]. Available at: https://ambientcg.com (Accessed: 10 November 2026).
 
 Gibbs, G. (1988) *Learning by Doing: A Guide to Teaching and Learning Methods*. Oxford: Further Education Unit, Oxford Polytechnic.
 
