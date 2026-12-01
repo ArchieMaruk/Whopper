@@ -109,3 +109,5 @@ Lousberg, K. (2026) *KayKit Restaurant Bits* [CC0 3D models]. Available at: http
 Unity Technologies (2026a) *Adaptive Performance*. Unity Manual 6.6. Available at: https://docs.unity3d.com/6000.6/Documentation/Manual/ (Accessed: 1 December 2026).
 
 Unity Technologies (2026b) *IPreprocessBuildWithReport*. Unity Scripting Reference 6.6. Available at: https://docs.unity3d.com/6000.6/Documentation/ScriptReference/Build.IPreprocessBuildWithReport.html (Accessed: 1 December 2026).
+
+Zane Little Music (2023) *Flowerbed Fields [Loop]* [CC0 music]. Available at: https://opengameart.org/content/flowerbed-fields-loop (Accessed: 1 December 2026).

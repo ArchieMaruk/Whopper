@@ -77,7 +77,11 @@ public class MissionManager : MonoBehaviour
     void Advance(Mission m, int amount)
     {
         m.progress += amount;
-        if (m.Done && Wallet.Instance) Wallet.Instance.Earn(m.reward);
+        if (m.Done)
+        {
+            if (Wallet.Instance) Wallet.Instance.Earn(m.reward);
+            Sfx.Play("mission");
+        }
         Changed?.Invoke();
     }
 }
