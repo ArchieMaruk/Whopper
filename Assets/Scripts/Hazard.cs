@@ -10,8 +10,14 @@ public class Hazard : MonoBehaviour
 
     void Awake() => baseScale = transform.localScale;
 
+    // active pickups, so the magnet doesn't have to search the scene
+    public static readonly System.Collections.Generic.List<Hazard> ActivePickups = new();
+    bool isPickup;
+
     void OnEnable()
     {
+        isPickup = CompareTag("Pickup");
+        if (isPickup) ActivePickups.Add(this);
         popT = 0f;
         transform.localScale = baseScale * 0.01f;
     }
@@ -31,6 +37,11 @@ public class Hazard : MonoBehaviour
             float k = EaseOutBack(Mathf.Clamp01(popT / popTime));
             transform.localScale = baseScale * Mathf.Max(0.01f, k);
         }
+    }
+
+    void OnDisable()
+    {
+        if (isPickup) ActivePickups.Remove(this);
     }
 
     static float EaseOutBack(float x)
