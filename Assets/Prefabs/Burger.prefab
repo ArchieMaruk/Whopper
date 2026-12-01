@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -1.021, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.0000001, y: 0.99999994, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 33463577610268620}
@@ -51,9 +51,13 @@ MonoBehaviour:
   tongue: {fileID: 2749422025332302345}
   legL: {fileID: 4184758353763672095}
   legR: {fileID: 5324356841857056474}
+  idle: 0
   runSpeed: 12
   legSwing: 35
   bobHeight: 0.05
+  idleSpeed: 2.5
+  breathe: 0.04
+  sway: 4
   tongueTilt: 25
   tongueWobble: 12
 --- !u!1001 &575435522921646119

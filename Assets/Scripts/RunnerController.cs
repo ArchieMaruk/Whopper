@@ -22,10 +22,19 @@ public class RunnerController : MonoBehaviour
     private bool isSliding;
     private float slideTimer;
     private bool slideQueued;   // slide as soon as we land
+    private CapsuleCollider col;
+    private float colHeight;
+    private Vector3 colCenter;
+
+    // read by SlideSquash (visuals)
+    public bool IsSliding => isSliding;
+    public bool IsGrounded => isGrounded;
 
     void Awake()
     {
         groundY = transform.position.y;
+        col = GetComponent<CapsuleCollider>();
+        if (col != null) { colHeight = col.height; colCenter = col.center; }
     }
 
     void Update()
@@ -36,8 +45,8 @@ public class RunnerController : MonoBehaviour
         float targetX = (currentLane - 1) * laneWidth;
         pos.x = Mathf.Lerp(pos.x, targetX, laneChangeSpeed * Time.deltaTime);
 
-        // Gravity and landing (lower floor while sliding)
-        float floor = isSliding ? groundY - 0.5f : groundY;
+        // Gravity and landing
+        float floor = groundY;
         if (!isGrounded) verticalVelocity += gravity * Time.deltaTime;
         pos.y += verticalVelocity * Time.deltaTime;
         if (pos.y <= floor)
@@ -130,13 +139,18 @@ public class RunnerController : MonoBehaviour
     {
         isSliding = true;
         slideTimer = slideDuration;
-        transform.localScale = new Vector3(1f, 0.5f, 1f);
+        // hitbox: half height, bottom stays on the floor
+        if (col != null)
+        {
+            col.height = colHeight * 0.5f;
+            col.center = colCenter + Vector3.down * colHeight * 0.25f;
+        }
         MissionManager.Instance?.Report(MissionType.Slides);
     }
 
     void EndSlide()
     {
         isSliding = false;
-        transform.localScale = Vector3.one;
+        if (col != null) { col.height = colHeight; col.center = colCenter; }
     }
 }
