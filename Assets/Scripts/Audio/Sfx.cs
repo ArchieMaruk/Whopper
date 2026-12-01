@@ -10,6 +10,19 @@ public static class Sfx
     static AudioSource fx, music;
     static readonly Dictionary<string, AudioClip> cache = new();
 
+    // Volumes 0..1, saved between sessions (set by VolumeSlider)
+    const string MusicKey = "vol_music", FxKey = "vol_fx";
+    public static float MusicVolume
+    {
+        get => PlayerPrefs.GetFloat(MusicKey, 0.2f);
+        set { PlayerPrefs.SetFloat(MusicKey, value); if (music != null) music.volume = value; }
+    }
+    public static float FxVolume
+    {
+        get => PlayerPrefs.GetFloat(FxKey, 1f);
+        set { PlayerPrefs.SetFloat(FxKey, value); if (fx != null) fx.volume = value; }
+    }
+
     static void Init()
     {
         if (fx != null) return;
@@ -17,10 +30,11 @@ public static class Sfx
         Object.DontDestroyOnLoad(go);
         fx = go.AddComponent<AudioSource>();
         fx.playOnAwake = false;
+        fx.volume = FxVolume;
         music = go.AddComponent<AudioSource>();
         music.playOnAwake = false;
         music.loop = true;
-        music.volume = 0.35f;
+        music.volume = MusicVolume;
     }
 
     static AudioClip Get(string name)
