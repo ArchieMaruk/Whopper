@@ -13,6 +13,9 @@ public class RunnerController : MonoBehaviour
     private float verticalVelocity;
     private bool isGrounded = true;
     private float groundY;
+    [Tooltip("A swipe up this long before landing still jumps")]
+    public float jumpBufferTime = 0.15f;
+    private float jumpBufferTimer;
 
     [Header("Slide")]
     public float slideDuration = 0.6f;
@@ -49,7 +52,15 @@ public class RunnerController : MonoBehaviour
                 StartSlide();
             }
             isGrounded = true;
+
+            // jump buffer: swiped up just before landing, so jump now
+            if (jumpBufferTimer > 0f)
+            {
+                jumpBufferTimer = 0f;
+                DoJump();
+            }
         }
+        if (jumpBufferTimer > 0f) jumpBufferTimer -= Time.deltaTime;
 
         // Slide timer
         if (isSliding)
@@ -81,7 +92,18 @@ public class RunnerController : MonoBehaviour
 
     public void Jump()
     {
-        if (!isGrounded) return;
+        if (!isGrounded)
+        {
+            // in the air: remember the swipe for a moment (latest input wins)
+            jumpBufferTimer = jumpBufferTime;
+            slideQueued = false;
+            return;
+        }
+        DoJump();
+    }
+
+    void DoJump()
+    {
         if (isSliding) EndSlide();
         slideQueued = false;
         isGrounded = false;
@@ -98,6 +120,7 @@ public class RunnerController : MonoBehaviour
             // in the air: drop fast, then slide on landing
             verticalVelocity = -jumpForce * 2f;
             slideQueued = true;
+            jumpBufferTimer = 0f;   // latest input wins
             return;
         }
         StartSlide();

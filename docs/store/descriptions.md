@@ -10,6 +10,8 @@ Swipe a runaway burger past knives, bottles and dish racks. How far can you go?
 
 Dodge, jump and slide a nervous burger through a kitchen that wants it cooked.
 
+**Chosen for the store: B** (self-critique, 1 Dec; see `critique-notes.md`).
+
 A leads with the controls and ends on the endless-runner hook. B leads with three verbs and a feeling (the burger is nervous, the kitchen is the threat). Both are to be A/B tested in the Week 10 Lab B critique.
 
 ## Long description (786 / 4,000 characters)

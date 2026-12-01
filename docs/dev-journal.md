@@ -514,3 +514,38 @@ Every build now carries a stamp and a build ID, so feedback can be matched to an
 ### Week 9 – Vertical slice and CA2
 
 The slice went from blocks to a playable kitchen in a few days: real models, a scrolling floor, ten chunk types, missions and a proper menu. The hardest bugs weren't in any one script but in how the numbers fit together: the higher jump, the speed ramp and the chunk spacing all depended on each other, and working out the distances (speed × time) explained why some sections were impossible. Measuring on the S26+ showed the game has lots of headroom: about 2 ms of real work per frame and only +1.7 °C after a 10-minute soak, so memory, not frame time, is the thing to improve for CA3.
+
+---
+
+## Date: 01/12/2026
+
+### Week 9 Lab A: Device tiers
+- Low, Mid and High quality levels, each with its own URP asset; `DeviceTier` picks one by RAM (<4 GB Low, <8 GB Mid, else High); Low runs at 30 fps.
+- Settings dropdown (Auto, Low, Mid, High) saves `tier_override`; applies on restart.
+- Floor texture: Sprite with no mipmaps changed to Default with mipmaps, Android 1024 ASTC 6x6. Normal map 1024 ASTC 4x4, menu background 2048 ASTC 4x4.
+
+### Week 7 Lab B: Thermal overlay and scaler
+- `ThermalOverlay` on the HUD shows ms, warning level, temperature trend and tier every 0.5 s.
+- `ThermalScaler` on App: render scale x0.8 at ThrottlingImminent, plus 30 fps at Throttling, restored at NoWarning.
+
+### Week 10: Store
+- Adaptive launcher icon layers (432x432, burger inside the central 264) assigned in Player settings.
+- Self-critique in `docs/store/critique-notes.md` (missed the Lab B session); short description B chosen.
+
+### Week 11: QA
+- `HazardSpawner` uses the ResumeGuard pattern: the loop is cancelled on pause and restarted on resume.
+- Survey: 10 responses, saved to `docs/CA3/survey/`; tagged and turned into 7 insights in `docs/QA/survey.md`.
+- Jump buffer (0.15 s) in `RunnerController` for "jump sometimes doesn't register".
+- `docs/QA/` pack: `test-plan.md`, `performance.md`, `bugs.md`, `survey.md`; `docs/privacy-statement.md` updated for 1.0.0.
+
+### Week 12 Lab A: Release prep
+- Version 1.0.0, versionCode 10, Target API 37, Min API 26, ARM64, IL2CPP, release keystore, Development Build off, Diagnostics Data off.
+- No `Application.Quit`: Back on the menu moves the app to the background.
+- About screen with build date and git hash, stamped automatically before each build.
+- `SafeArea` script was empty; rewritten and added to Menu, Game and Result.
+
+### Fixes
+- Bootstrap forced 60 fps and PerformanceMode reset the render scale to 1.0, overriding the tiers; both fixed.
+- The debug Shot and Probe buttons covered the pause menu; disabled. FrameTimeSampler was on Bootstrap in the Game scene, not in Boot; removed.
+- Result screen button text overflowed; turned on Auto Size.
+- Lost my USB cable, so I installed builds via OneDrive and used wireless adb.

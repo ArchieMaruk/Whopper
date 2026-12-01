@@ -9,6 +9,6 @@ public class ResultUI : MonoBehaviour
     void Start()
     {
         titleText.text = GameManager.LastWon ? "You Escaped!" : "You got served...";
-        scoreText.text = "Score: " + GameManager.LastScore;
+        scoreText.SetText("{0} m", GameManager.LastScore);   // LastScore is the distance in metres
     }
 }

@@ -1,15 +1,16 @@
-using UnityEngine;
+    using UnityEngine;
 
 public class Bootstrap : MonoBehaviour
 {
     void Awake()
     {
-        Application.targetFrameRate = 60;
+        // Frame rate is set by DeviceTier and PerformanceMode
         Telemetry.Log("session_start",
     ("app_version", Application.version),
     ("build", BuildStamp.BuildId),
     ("device_model", SystemInfo.deviceModel),
-    ("android", SystemInfo.operatingSystem));
+    ("android", SystemInfo.operatingSystem),
+    ("tier", DeviceTier.Current.ToString()));
         DontDestroyOnLoad(gameObject);
     }
 

@@ -12,30 +12,62 @@ public class HazardSpawner : MonoBehaviour
 
     [SerializeField] int testChunk = -1;   // set 0-9 to only spawn that chunk, -1 = random
     CancellationTokenSource cts;
+    bool paused;
 
+    // ResumeGuard pattern (Week 11 Lab A): cancel the spawn loop on pause,
+    // start a fresh one on resume, so a wait can never fire twice.
     void OnEnable()
     {
-        cts = CancellationTokenSource.CreateLinkedTokenSource(
-            Application.exitCancellationToken);
-        _ = RunAsync(cts.Token);
+        paused = LifecycleGuard.IsPaused;
+        LifecycleGuard.PausedChanged += OnPausedChanged;
+        if (!paused) StartLoop(false);
     }
 
-    void OnDisable() { cts.Cancel(); cts.Dispose(); }
+    void OnDisable()
+    {
+        LifecycleGuard.PausedChanged -= OnPausedChanged;
+        StopLoop();
+    }
 
-    async Awaitable RunAsync(CancellationToken ct)
+    void OnPausedChanged(bool value)
+    {
+        if (value == paused) return;   // ignore repeats (Home and focus loss both send true)
+        paused = value;
+        StopLoop();                    // cancel the current wait
+        if (!paused) StartLoop(true);  // resume: fresh loop, wait one gap before spawning
+    }
+
+    void StartLoop(bool waitFirst)
+    {
+        cts = CancellationTokenSource.CreateLinkedTokenSource(Application.exitCancellationToken);
+        _ = RunAsync(cts.Token, waitFirst);
+    }
+
+    void StopLoop()
+    {
+        if (cts == null) return;
+        cts.Cancel();
+        cts.Dispose();
+        cts = null;
+    }
+
+    float CurrentGap() => Mathf.Lerp(startGap, endGap, GameManager.Instance.Progress);
+
+    async Awaitable RunAsync(CancellationToken ct, bool waitFirst)
     {
         try
         {
-            await Awaitable.NextFrameAsync(ct);   // let GameManager start first
+            if (waitFirst) await Awaitable.WaitForSecondsAsync(CurrentGap(), ct);
+            else await Awaitable.NextFrameAsync(ct);   // let GameManager start first
+
             while (true)
             {
                 float length = SpawnChunk();
-                float gap = Mathf.Lerp(startGap, endGap, GameManager.Instance.Progress);
-                float wait = gap + length / GameManager.Instance.Speed;   // extra time for long chunks
+                float wait = CurrentGap() + length / GameManager.Instance.Speed;   // extra time for long chunks
                 await Awaitable.WaitForSecondsAsync(wait, ct);
             }
         }
-        catch (OperationCanceledException) { }
+        catch (OperationCanceledException) { }   // expected on pause or quit
     }
 
     // Spawns one chunk and returns how long it is in meters,
