@@ -34,6 +34,7 @@ public class GameManager : MonoBehaviour
 
     void Start()             
     {
+        Sfx.PlayMusic();
         attempt++;
         startCoins = CurrentCoins();
         Telemetry.Log("level_start",
@@ -81,6 +82,7 @@ public class GameManager : MonoBehaviour
 
         if (s == State.Won || s == State.Lost)
         {
+            Sfx.StopMusic();
             LastWon = s == State.Won;
             LastScore = (int)Distance;
             SceneManager.LoadScene("Result");

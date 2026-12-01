@@ -117,6 +117,7 @@ public class RunnerController : MonoBehaviour
         slideQueued = false;
         isGrounded = false;
         verticalVelocity = jumpForce;
+        Sfx.Play("jump");
         MissionManager.Instance?.Report(MissionType.Jumps);
     }
 
@@ -145,6 +146,7 @@ public class RunnerController : MonoBehaviour
             col.height = colHeight * 0.5f;
             col.center = colCenter + Vector3.down * colHeight * 0.25f;
         }
+        Sfx.Play("slide");
         MissionManager.Instance?.Report(MissionType.Slides);
     }
 

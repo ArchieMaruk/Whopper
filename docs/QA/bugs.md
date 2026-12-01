@@ -13,6 +13,7 @@ Severity: **S1** = crash, data loss, can't progress or resume. **S2** = broken b
 | B7 | S3 | All | Floor texture imported as Sprite with no mipmaps (shimmer, wasted memory) | All / 0.7.0 | Fixed 1 Dec | Default texture type, mipmaps on, Android 1024 ASTC 6x6 |
 | B8 | S3 | Result screen | "Upgrade" / "Buy 500 coins" text overflows on narrow screens | S26+ / 0.7.0 | Fixed 1 Dec | TMP Auto Size on both labels |
 | B9 | S3 | Every back press on the Menu | `Application.Quit` reachable from Back (against Android guidance) | All / 0.7.0 | Fixed 1 Dec | Back on the Menu moves the task to background (`moveTaskToBack`) |
+| B10 | S3 | Every pickup | Collect a pickup with a "Collect N pickups" mission active: the count goes up by 2 | All / 0.7.0 | Fixed 1 Dec | `PlayerHit.cs` reported the pickup to `MissionManager` twice; removed the duplicate call |
 
 ## Before and after numbers
 To fill from the next dev build (same phone, same section, 30 s, `FrameTimeSampler`):
