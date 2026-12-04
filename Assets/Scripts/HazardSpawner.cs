@@ -13,6 +13,7 @@ public class HazardSpawner : MonoBehaviour
     [SerializeField] int testChunk = -1;   // set 0-9 to only spawn that chunk, -1 = random
     CancellationTokenSource cts;
     bool paused;
+    public bool Hold;   // BiomeManager stops spawning before the window
 
     // ResumeGuard pattern (Week 11 Lab A): cancel the spawn loop on pause,
     // start a fresh one on resume, so a wait can never fire twice.
@@ -60,8 +61,14 @@ public class HazardSpawner : MonoBehaviour
             if (waitFirst) await Awaitable.WaitForSecondsAsync(CurrentGap(), ct);
             else await Awaitable.NextFrameAsync(ct);   // let GameManager start first
 
-            while (true)
+                        while (true)
             {
+                if (Hold)
+                {
+                    await Awaitable.WaitForSecondsAsync(0.25f, ct);
+                    continue;
+                }
+                
                 float length = SpawnChunk();
                 float wait = CurrentGap() + length / GameManager.Instance.Speed;   // extra time for long chunks
                 await Awaitable.WaitForSecondsAsync(wait, ct);
