@@ -6,10 +6,11 @@ public class FloorScroll : MonoBehaviour
     public bool flip;                // tick if it scrolls the wrong way
     public bool scrollX;             // tick for walls if the texture runs sideways
 
-    Material mat;
+    Renderer rend;
+    Material mat => rend.material;   // re-read, so a swapped material still scrolls
     float offset;
 
-    void Awake() => mat = GetComponent<Renderer>().material;
+    void Awake() => rend = GetComponent<Renderer>();
 
     void Update()
     {

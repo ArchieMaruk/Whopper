@@ -2,12 +2,15 @@ using UnityEngine;
 
 public class RandomModel : MonoBehaviour
 {
-    [SerializeField] GameObject[] models;
+    [SerializeField] GameObject[] models;         // kitchen
+    [SerializeField] GameObject[] diningModels;   // dining room (optional)
 
     void OnEnable()
     {
-        int pick = Random.Range(0, models.Length);
-        for (int i = 0; i < models.Length; i++)
-            models[i].SetActive(i == pick);
+        foreach (var m in models) m.SetActive(false);
+        foreach (var m in diningModels) m.SetActive(false);
+
+        var set = Biome.Current == 1 && diningModels.Length > 0 ? diningModels : models;
+        set[Random.Range(0, set.Length)].SetActive(true);
     }
-}   
+}

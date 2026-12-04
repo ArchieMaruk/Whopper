@@ -37,13 +37,11 @@ public static class Sfx
         music.volume = MusicVolume;
     }
 
-    static AudioClip Get(string name)
+        static AudioClip Get(string name)
     {
-        if (!cache.TryGetValue(name, out var clip))
-        {
-            clip = Resources.Load<AudioClip>("Audio/" + name);
-            cache[name] = clip;   // remembers null too, so a missing clip is only looked up once
-        }
+        if (cache.TryGetValue(name, out var clip) && clip != null) return clip;
+        clip = Resources.Load<AudioClip>("Audio/" + name);
+        if (clip != null) cache[name] = clip;   // only remember sounds that exist
         return clip;
     }
 
