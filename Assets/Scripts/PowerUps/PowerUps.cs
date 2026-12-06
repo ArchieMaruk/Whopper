@@ -41,9 +41,15 @@ public class PowerUps : MonoBehaviour
         if (magnetEffect) magnetEffect.SetActive(false);
     }
 
+    // Only while actually running: not paused, not dead
+    static bool CanUse() =>
+        !LifecycleGuard.IsPaused &&
+        GameManager.Instance != null &&
+        GameManager.Instance.Current == GameManager.State.Playing;
+
     public bool ActivateShield()
     {
-        if (ShieldUsed || ShieldLevel == 0) return false;
+        if (ShieldUsed || ShieldLevel == 0 || !CanUse()) return false;
         ShieldUsed = true;
         ShieldLeft = shieldTime;
         HitsLeft = ShieldLevel;
@@ -56,7 +62,7 @@ public class PowerUps : MonoBehaviour
 
     public bool ActivateMagnet()
     {
-        if (MagnetUsed || MagnetLevel == 0) return false;
+        if (MagnetUsed || MagnetLevel == 0 || !CanUse()) return false;
         MagnetUsed = true;
         MagnetLeft = MagnetDuration;
         if (magnetEffect) magnetEffect.SetActive(true);
