@@ -65,26 +65,28 @@ The survey has limits. Every respondent used a recent Samsung phone, so the Low 
 
 ## Release readiness
 
-Week 12 Lab A was mostly about removing things. I removed the CA2 back button's `Application.Quit()` call: Back on the main menu now moves the app to the background with `moveTaskToBack`, which follows Android's guidance that games shouldn't have a quit button (Android Developers, 2026a). The debug "Shot" and "Probe" buttons were still visible in the Game scene, on top of the pause menu. I also didn't know where `FrameTimeSampler` was until I searched the scene files for its script GUID and found it on a Bootstrap object in the Game scene rather than in Boot. All three are now off.
+Week 12 Lab A was mostly about removing things. I removed the CA2 back button's `Application.Quit()` call: Back on the main menu now moves the app to the background with `moveTaskToBack`, which follows Android's guidance that games shouldn't have a quit button (Android Developers, 2026a). Debug buttons were still on top of the pause menu, and I only found `FrameTimeSampler` by searching the scene files for its script GUID. All are now off.
 
 The release checklist (`docs/QA/release-checklist.md`) records:
-- version 1.0.0, versionCode 10
-- target API 36, Google Play's current floor (Google, 2026). API 37 failed to build, because Unity saved the new SDK as `android-37.0` while Gradle looked for `android-37`; reading `Editor.log` found it in minutes
+- version 1.0.0, versionCode 11
+- target API 36, Google Play's current floor (Google, 2026); API 37 failed to build because of an SDK folder-name mismatch
 - ARM64 only, IL2CPP
 - the CA1 keystore stored outside the repository
 - Development Build off
 
-I also turned Unity's Diagnostics Data off and left Internet Access on Auto. My CA1 privacy statement admitted that Unity contacted its servers and promised to fix that before release, and the 1.0.0 statement now says the game sends nothing. I'll confirm that with `dumpsys` on the final APK rather than assume it.
+I turned Unity's Diagnostics Data off, as my CA1 privacy statement promised. `dumpsys` on the final APK still listed INTERNET, so I corrected the privacy statement rather than claim otherwise; the game makes no requests and plays the same in airplane mode.
 
 The About screen shows the title, version, build ID, build date, git hash, device, Android version, tier and Unity version. An editor script (`IPreprocessBuildWithReport`) stamps the date and hash before every build, so they can't go stale (Unity Technologies, 2026b). I also replaced an empty `SafeArea` stub with a working one in all three scenes, so the HUD no longer sits under the camera cutout. The launcher icon is now a proper two-layer adaptive icon, with the burger inside the central 264 px safe zone (Android Developers, 2026b).
 
 ## What I would do differently
 
-I would test on a low-end phone throughout, not only at the start. Changing to the S26+ in Week 8 made performance look solved. But the two "Not Responding" reports and the "older phones" comment both came from outside my test setup, and I had no cheap phone left to check them on. I would also have searched the project for debug objects and hard-coded settings each week instead of at release. Every bug in deep-dive 1 and in the release checklist was something that worked when I wrote it and was forgotten later.
+I would test on a low-end phone throughout, not only at the start. The S26+ made performance look solved, while the two "Not Responding" reports came from phones I couldn't test. I would also have searched the project for debug objects and hard-coded settings each week instead of at release.
 
 ## AI use statement
 
-I used Claude (Anthropic, 2026) throughout CA3. I used it to explain lab steps; to write and edit C# scripts (DeviceTier, TierDropdown, ThermalScaler, ThermalOverlay, AboutScreen, BuildInfoStamper, SafeArea, Sfx, PowerUps, BiomeManager, WindowWall, SlideSquash, and the HazardSpawner, BackButton, GameManager and RunnerController changes); to tag and summarise the survey; to make the launcher icon layers from my burger artwork; and to draft the QA documents and this journal from my notes and measurements. I did the Unity editor work myself and checked each change in the editor. Every number in this journal comes from my own captures, the survey export or the docs linked above. I edited the AI's drafts and I'm responsible for the final content.
+I used Claude (Anthropic, 2026) throughout CA3: to explain lab steps; to write and edit C# scripts (device tiers, thermal scaler and overlay, About page, safe area, sound, shield and magnet, the dining room biome and window, slide squash, death moment); to tag and summarise the survey; to make the launcher icon layers, power-up icons and light texture; and to draft the QA documents and this journal from my notes and measurements. I did all the Unity editor work, building and measuring myself, and every number comes from my own device or the survey export.
+
+I had to check and correct its output several times. Its first slide-squash change wiped the RunnerController settings in the scene, so I reverted it and asked for the visuals in a separate script. It told me to put that script on Player, which froze movement, and I moved it to the model. Its sound cache remembered missing files, so new sounds stayed silent. Its suggestion of target API 37 cost a 48-minute failed build, which I diagnosed from Editor.log. It also moved a 191 MB video into a tracked folder, which GitHub rejected. I edited all drafts and I'm responsible for the final content.
 
 ## References
 
