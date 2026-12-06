@@ -25,10 +25,11 @@ To delete all of it, uninstall the game (or clear its storage in Android Setting
 None. The Unity packages used (Input System, Adaptive Performance, TextMeshPro, URP) collect nothing.
 
 ## Permissions (from `adb shell dumpsys package com.archil.whopper`, final APK)
-_To confirm on the final APK:_
+Confirmed on the final APK (versionCode 11, 6 Dec):
 - `android.permission.VIBRATE`: haptic buzz on jump; can be turned off in Settings
 - `com.archil.whopper.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`: added by Android to keep the app's internal messages private; not user data
-- `android.permission.INTERNET`: expected to be **absent**. If it still appears, a package is merging it in, and this line will say which one
+- `android.permission.INTERNET`: **present**, although no game code uses the network and Unity Diagnostics are off. A package is still merging it into the manifest; the game makes no requests and plays identically in airplane mode. Removing it is a known issue for the next version
+- `android.permission.ACCESS_LOCAL_NETWORK`: added by Android 17 alongside INTERNET; not used
 
 ## Google Play Data safety answers
 | Question | Answer |

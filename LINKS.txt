@@ -1,7 +1,6 @@
-Repository: https://github.com/ArchieMaruk/Whopper`
-
-Release tag: v0.2-CA2`
-
-Release page: https://github.com/ArchieMaruk/Whopper/releases/tag/v0.2-CA2`
-
-Gameplay Video: https://youtu.be/HgSeDpv-yw8
+Repository: https://github.com/ArchieMaruk/Whopper
+CA3 release tag: v1.0-CA3
+CA3 release page: https://github.com/ArchieMaruk/Whopper/releases/tag/v1.0-CA3
+CA2 release tag: v0.2-CA2
+CA2 gameplay video: https://youtu.be/HgSeDpv-yw8
+CA3 play-through (77 s): Builds/Final/final-playthrough.mp4 in this ZIP

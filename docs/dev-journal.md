@@ -549,3 +549,43 @@ The slice went from blocks to a playable kitchen in a few days: real models, a s
 - The debug Shot and Probe buttons covered the pause menu; disabled. FrameTimeSampler was on Bootstrap in the Game scene, not in Boot; removed.
 - Result screen button text overflowed; turned on Auto Size.
 - Lost my USB cable, so I installed builds via OneDrive and used wireless adb.
+
+
+---
+
+## Date: 04/12/2026
+
+### Final features
+- Side walls and a ceiling with a scrolling light strip; FloorScroll reused for every surface. Corridor lengthened to 100 m; hazards spawn at 70 m; linear fog 50 to 95 m; camera background matches the fog.
+- Sound: `Sfx` plays jump, slide, coin, glass and hit from `Resources/Audio`; music loop (Flowerbed Fields, CC0); music and effects volume sliders in Settings.
+- Shield and Magnet power-ups: one use per run from round HUD buttons; 3 upgrade levels each, bought on the Result page.
+- Slide squash: the hitbox halves with its bottom on the floor, and the model squashes flat and wide with its feet grounded (fixes the floating slide).
+- Hazards pop in with a small bounce when spawned.
+- Dining room biome at 1000 m: the lane clears, a window wall arrives, you jump through and the glass breaks; floor, walls, ceiling and fog change, and hazards switch to chairs, cakes, wine glasses, round tables (slide) and pizzas (jump).
+- Run speed raised to 15 → 30.
+
+### Measurements (1.0.0 dev, Galaxy S26+, wireless adb)
+- Frame time over one full run: avg 16.67 ms, p99 16.93 ms (range 16.83–17.01), the same as 0.7.0.
+- Perfetto trace recorded (`docs/CA3/perf/whopper.pftrace`).
+- Six resume cases: 6/6 pass (`docs/CA3/qa/resume-tests.md`).
+
+### Fixes
+- Back during Settings resumed the game with Settings still open; Back now closes Settings first (B11).
+- Pickups counted twice towards missions (B10).
+- Target API 37 build failed (SDK folder `android-37.0` vs Gradle's `android-37`); built with API 36.
+- adb saw the phone twice over Wi-Fi; used `-s` with the IP:port.
+- A sound looked up before its file existed stayed silent; `Sfx` no longer remembers missing clips.
+
+---
+
+## Date: 06/12/2026
+
+### Polish and release
+- Rounded orange buttons and a dark brown theme on the pause, Settings and Result pages; a real Graphics quality dropdown (the old object was only a label).
+- White, outlined distance and coin text; spinning gold coins.
+- Shield bubble shown while the shield is active; shield and magnet icons on the buttons.
+- Death moment: 1 s of slow motion with a flattened burger and a hit sound, then the Result page.
+- Release prep: versionCode 11, FrameTimeSampler removed, debug overlay hidden in release (`DebugOnly`).
+
+### Fixes
+- Power-ups could be used while paused or during the death slow motion; they now only work while running (B12).

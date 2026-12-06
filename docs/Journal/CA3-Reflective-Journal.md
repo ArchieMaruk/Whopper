@@ -14,10 +14,10 @@ Whopper is a portrait endless runner for Android. You steer a burger through thr
 | Wed 18 Nov | Week 10 Lab A store assets: 512 px icon, 1024x500 feature graphic, two short descriptions |
 | Sun 29 Nov | Pack 3 survey closed with 10 responses |
 | Tue 1 Dec | Device tiers, thermal scaler, resume guard, safe area, jump buffer, About screen, release checklist, QA pack |
-| Wed 2 Dec | Showcase recording |
-| By Sun 6 Dec | Final signed APK, dumpsys checks on two phones, 90-second capture, submission |
+| Wed 2 Dec | Showcase postponed by the lecturer |
+| Fri 4 Dec | Side walls, ceiling lights, fog, sound, shield and magnet, dining room biome at 1000 m; dev-build measurements |
+| Sun 6 Dec | UI restyle, gold coins, death squash, final signed APK (versionCode 11), submission |
 
-I lost my USB cable on 1 Dec, so I installed APKs from OneDrive, used wireless debugging for measurements, and grouped every phone step into one build session.
 
 ## Structured reflection
 
@@ -59,9 +59,9 @@ The survey has limits. Every respondent used a recent Samsung phone, so the Low 
 
 **New phone, new problem (Weeks 8 to 9, Galaxy S26+).** Frame time was never the issue on the S26+. It averaged 16.67 ms, p99 was 16.93 ms over 20 minutes, there was about 2 ms of real CPU work per frame, and a 10-minute soak added only +1.7 °C with no thermal warnings. Memory was the issue: TOTAL PSS was 374 MB after 5 minutes, over my 300 MB budget. The Profiler showed most of that was Native (291 MB), and some of my textures were imported carelessly. The floor texture was set to Sprite with no mipmaps at 2K, and the menu background was uncompressed. For CA3 I set the floor to a normal texture with mipmaps and an Android override of 1024 ASTC 6x6, the normal map to 1024 ASTC 4x4, and the menu background to 2048 ASTC 4x4.
 
-**After (final build, S26+).** TOTAL PSS **[TBC] MB** (was 374 MB). Frame time **[TBC] / [TBC] ms** avg/p99. Cold start **[TBC] ms**. APK **[TBC] MB** (was 55.5 MB). I expect the memory saving to be modest, because most of the 374 MB is Native rather than textures, and I will report the real number either way.
+**After (final build, S26+).** TOTAL PSS **505 MB** (was 374 MB). Frame time **16.67 / 16.93 ms** avg/p99 (1.0.0, one full run through both biomes), the same as 0.7.0, even after adding a second biome, walls, ceiling, sound and power-ups; the worst p99 window fell from 17.43 to 17.01 ms. Cold start **94 ms**. APK **37.5 MB** (was 55.5 MB). Memory went the wrong way: the texture fix was outweighed by the second biome's materials, models and audio. It is now my biggest open issue, and a Memory Profiler snapshot is the next step.
 
-**Thermals.** Since the S26+ never got warm, I made the game ready for phones that do. `ThermalScaler` lowers the render scale to 80% at `ThrottlingImminent` and also caps at 30 fps at `Throttling`, restoring both at `NoWarning` (Unity Technologies, 2026a). `ThermalOverlay` shows frame time, the warning level, the temperature trend and the tier on the HUD in dev builds. It rebuilds its text with one reused `StringBuilder` every 0.5 s, so it doesn't add garbage of its own.
+**Thermals.** Since the S26+ never got warm, I made the game ready for phones that do. `ThermalScaler` lowers the render scale to 80% at `ThrottlingImminent` and also caps at 30 fps at `Throttling`, restoring both at `NoWarning` (Unity Technologies, 2026a). `ThermalOverlay` shows frame time, the warning level, the temperature trend and the tier on the HUD in dev builds.
 
 ## Release readiness
 
@@ -69,7 +69,7 @@ Week 12 Lab A was mostly about removing things. I removed the CA2 back button's 
 
 The release checklist (`docs/QA/release-checklist.md`) records:
 - version 1.0.0, versionCode 10
-- target API 37 against Google Play's current floor of API 36 (Google, 2026)
+- target API 36, Google Play's current floor (Google, 2026). API 37 failed to build, because Unity saved the new SDK as `android-37.0` while Gradle looked for `android-37`; reading `Editor.log` found it in minutes
 - ARM64 only, IL2CPP
 - the CA1 keystore stored outside the repository
 - Development Build off
@@ -84,7 +84,7 @@ I would test on a low-end phone throughout, not only at the start. Changing to t
 
 ## AI use statement
 
-I used Claude (Anthropic, 2026) throughout CA3. I used it to explain lab steps; to write and edit C# scripts (DeviceTier, TierDropdown, ThermalScaler, ThermalOverlay, AboutScreen, BuildInfoStamper, SafeArea, and the HazardSpawner, BackButton and RunnerController changes); to tag and summarise the survey; to make the launcher icon layers from my burger artwork; and to draft the QA documents and this journal from my notes and measurements. I did the Unity editor work myself and checked each change in the editor. Every number in this journal comes from my own captures, the survey export or the docs linked above. Where a number isn't measured yet, it is marked [TBC]. I edited the AI's drafts and I'm responsible for the final content.
+I used Claude (Anthropic, 2026) throughout CA3. I used it to explain lab steps; to write and edit C# scripts (DeviceTier, TierDropdown, ThermalScaler, ThermalOverlay, AboutScreen, BuildInfoStamper, SafeArea, Sfx, PowerUps, BiomeManager, WindowWall, SlideSquash, and the HazardSpawner, BackButton, GameManager and RunnerController changes); to tag and summarise the survey; to make the launcher icon layers from my burger artwork; and to draft the QA documents and this journal from my notes and measurements. I did the Unity editor work myself and checked each change in the editor. Every number in this journal comes from my own captures, the survey export or the docs linked above. I edited the AI's drafts and I'm responsible for the final content.
 
 ## References
 

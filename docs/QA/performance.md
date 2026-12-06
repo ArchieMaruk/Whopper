@@ -20,7 +20,7 @@ Full CA2 baseline: [`../CA2/Performance_Baseline.md`](../CA2/Performance_Baselin
 | Build | TOTAL PSS | Notes |
 |---|---|---|
 | 0.7.0 | 374 MB | Native 291 MB, Graphics 57.5 MB |
-| _final_ | _pending_ | after the texture compression fix (B7) |
+| 1.0.0 release (code 11), 6 Dec | **505 MB** | after one full run (both biomes). **Up 131 MB**: the texture compression fix (B7) was outweighed by the content added for CA3 (dining room floor, wall and ceiling materials, Tiles010, about 15 extra dining models, music and sounds, a 100 m corridor). Over the 300 MB MDA budget; next step is a Memory Profiler snapshot to find the largest native allocations |
 
 ## GC allocations per frame
 51 B, all from Unity's Input System; 0 B from my scripts (CA2, 0.7.0).
@@ -42,7 +42,7 @@ The player can override the tier in Settings.
 | Build | Cold start (median of 3) | Warm | APK |
 |---|---|---|---|
 | 0.6.0 / 0.7.0 | 85 ms | 49 ms | 55.5 MB |
-| _final_ | _pending_ | _pending_ | _pending_ |
+| 1.0.0 release (code 11) | 94 ms | not measured | **37.5 MB** (ARM64 only; was 55.5 MB) |
 
 ## Traces
 Perfetto and Profiler captures go in [`../CA3/perf/`](../CA3/perf/) (_pending_).

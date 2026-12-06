@@ -1,40 +1,43 @@
-# Known Issues – Whopper
+# Known Issues – Whopper 1.0.0 (versionCode 11)
 
 ## Open
 
-### 1. Memory over budget on the new phone
+### 1. Memory over budget
 
-- Scenario: 5 minutes of play
-- Steps: play for 5 min, then `adb shell dumpsys meminfo com.archil.whopper`
+- Scenario: one full run through both biomes
+- Steps: play a run, stay on the Result page, then `adb shell dumpsys meminfo com.archil.whopper`
 - Expected: TOTAL PSS under 300 MB (MDA budget)
-- Actual: TOTAL PSS 374 MB
-- Log line: `TOTAL PSS: 382937`
-- Build: 0.6.0 (28fbc052), Galaxy S26+, Android 17
+- Actual: TOTAL PSS 505 MB (374 MB in 0.7.0); the dining room materials, models and audio outweighed the texture compression fix
+- Build: 1.0.0 (code 11), Galaxy S26+, Android 17
+- Next: Memory Profiler snapshot; smaller dining textures; stream the music
 
-### 2. Some hazard models are smaller than their collider
+### 2. INTERNET permission still requested
+
+- Steps: `adb shell dumpsys package com.archil.whopper | findstr android.permission`
+- Expected: VIBRATE only
+- Actual: INTERNET, ACCESS_LOCAL_NETWORK, VIBRATE; nothing uses the network and the game plays the same in airplane mode
+- Next: find the package that merges it into the manifest and remove or override it
+
+### 3. Some hazard models are smaller than their collider
 
 - Scenario: normal play
-- Steps: play until a jar or carton spawns, and brush past its edge
-- Expected: the player is only hit when they visibly touch the model
-- Actual: every model in a hazard shares one box collider, so smaller models can hit the player slightly before they appear to touch
-- Build: 0.7.0, Galaxy S26+, Android 17
+- Actual: every model in a hazard shares one box collider, so smaller models (e.g. cupcake) can hit slightly before they appear to touch
+- Workaround: the larger models were scaled to fill the box (e.g. the cake)
 
-### 3. No scenery beside the lane
+### 4. Startup "Not Responding" reported by 2 of 10 testers
 
-- Scenario: normal play
-- Expected: kitchen walls or counters along both sides of the lane
-- Actual: the lane floats over the default sky
-- Build: 0.7.0, Galaxy S26+, Android 17
+- Scenario: first launch on Galaxy S24 and S25 (build 0.6.0)
+- Actual: Android showed "Not Responding" once; relaunching worked
+- Not reproduced on the S26+ (cold start 94 ms on 1.0.0); see `docs/QA/bugs.md` B1
 
 ## Fixed
 
-### Swipe only triggers when the finger lifts
+- Swipe only triggered on finger lift (9 Nov)
+- Impossible three-wide hazard walls (11 Nov)
+- No scenery beside the lane: walls, ceiling and light strip added (4 Dec)
+- Burger floated while sliding; slide hitbox now stays on the floor (1 Dec)
+- Pickups counted twice for missions (1 Dec)
+- Back during Settings resumed the game with Settings open (4 Dec)
+- Power-ups usable while paused (6 Dec)
 
-- Found in: Week 2 accessibility playtest; build 0.6.0 (28fbc052)
-- Fixed: 9 Nov 2026 (feat/vertical-slice). Swipes now trigger as soon as the finger has moved far enough, and each finger only triggers one swipe.
-
-### Impossible three-wide hazard walls
-
-- Found in: Week 9 playtesting; build 0.7.0
-- Cause: long chunks overlapped the next chunk at high speed, and a jump (about 26 m at top speed) landed inside the next chunk
-- Fixed: 11 Nov 2026. The spawner now waits for each chunk's length, chunks are about 30 m apart at top speed, and the zigzag moves one lane per row.
+Full list with repro steps and severities: `docs/QA/bugs.md`.

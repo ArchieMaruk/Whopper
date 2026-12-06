@@ -113,3 +113,5 @@ InitTestScene*.unity*
 *_BackUpThisFolder_ButDontShipItWithYourGame/
 ProfilerCaptures/
 docs/CA3/qa/logcat-w08-testplan.txt
+
+*.mp4

@@ -15,6 +15,9 @@ Severity: **S1** = crash, data loss, can't progress or resume. **S2** = broken b
 | B9 | S3 | Every back press on the Menu | `Application.Quit` reachable from Back (against Android guidance) | All / 0.7.0 | Fixed 1 Dec | Back on the Menu moves the task to background (`moveTaskToBack`) |
 | B10 | S3 | Every pickup | Collect a pickup with a "Collect N pickups" mission active: the count goes up by 2 | All / 0.7.0 | Fixed 1 Dec | `PlayerHit.cs` reported the pickup to `MissionManager` twice; removed the duplicate call |
 | B11 | S2 | Every time | Pause, open Settings, press Escape (PC) or Back (Android): the game resumes with the Settings panel still on screen | All / 0.7.0 | Fixed 1 Dec | `PauseMenu.cs`: Back closes Settings first and stays paused; resuming always hides Settings |
+| B12 | S3 | Every time | Pause, then tap the Shield or Magnet button: the power-up starts while paused | All / 1.0.0 dev | Fixed 6 Dec | `PowerUps.cs`: `CanUse()` only allows activation while the state is Playing and the game is not paused |
+| B13 | S2 | Always | TOTAL PSS after a full run is 505 MB, over the 300 MB budget (374 MB in 0.7.0) | S26+ / 1.0.0 (code 11) | Known issue | Next: Memory Profiler snapshot; likely cuts are texture sizes on the dining materials and streaming the music |
+| B14 | S3 | Always | INTERNET (and ACCESS_LOCAL_NETWORK) still in the merged manifest although nothing uses the network | All / 1.0.0 (code 11) | Known issue | Find the package that merges it (Library/Bee/.../unityLibrary/src/main/AndroidManifest.xml) and remove or override it; privacy statement says so |
 
 ## Before and after numbers
 To fill from the next dev build (same phone, same section, 30 s, `FrameTimeSampler`):
