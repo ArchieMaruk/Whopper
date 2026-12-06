@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 464f7a1e72b670343ad4a2b154421b30, type: 3}
   m_Name: BuildInfo
   m_EditorClassIdentifier: Assembly-CSharp::BuildInfo
-  buildDate: 2026-12-01
-  gitHash: 
+  buildDate: 2026-12-04
+  gitHash: a9000c8

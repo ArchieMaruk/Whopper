@@ -12,7 +12,9 @@ Full CA2 baseline: [`../CA2/Performance_Baseline.md`](../CA2/Performance_Baselin
 | Build | Mode | Avg | p99 | Source |
 |---|---|---|---|---|
 | 0.7.0 (code 9) | Balanced, 60 fps | 16.67 ms | 16.93 ms | CA2 baseline, 85 samples over 20 min |
-| _final_ | | _pending_ | _pending_ | `FrameTimeSampler` |
+| 1.0.0 dev (code 10), 4 Dec | Balanced, 60 fps, Mid/High tier, full run (kitchen + dining room) | 16.67 ms | 16.93 ms (median of 22; range 16.83–17.01) | `FrameTimeSampler`, same method as CA2; first sample (startup, 18.43 ms) excluded |
+
+**Result:** walls, ceiling and light strip, fog, sound, power-ups, spawn pop-in and the dining room biome were all added between 0.7.0 and 1.0.0 with no change to average or median p99 frame time. The worst p99 window fell from 17.43 to 17.01 ms, inside the 17.5 ms target in `CA3/Targets.md`.
 
 ## Memory
 | Build | TOTAL PSS | Notes |

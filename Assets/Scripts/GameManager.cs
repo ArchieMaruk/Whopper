@@ -85,8 +85,27 @@ public class GameManager : MonoBehaviour
             Sfx.StopMusic();
             LastWon = s == State.Won;
             LastScore = (int)Distance;
-            SceneManager.LoadScene("Result");
+            if (s == State.Lost) StartCoroutine(DeathThenResult());
+            else SceneManager.LoadScene("Result");
         }
+    }
+
+    // Death moment: slow motion and a squashed burger for 1 second, then the Result page
+    System.Collections.IEnumerator DeathThenResult()
+    {
+        Time.timeScale = 0.25f;                      // slow motion
+        var player = GameObject.FindWithTag("Player");
+        if (player)
+        {
+            var runner = player.GetComponent<RunnerController>();
+            if (runner) runner.enabled = false;      // stop controls and keep it squashed
+            player.transform.localScale = new Vector3(1.4f, 0.4f, 1.4f);   // flattened burger
+            var p = player.transform.position;
+            player.transform.position = new Vector3(p.x, 0.4f, p.z);      // keep it on the floor
+        }
+        yield return new WaitForSecondsRealtime(1f);  // real seconds, not slowed
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Result");
     }
 
     // Reads coins from the Wallet, or 0 if it can't be found

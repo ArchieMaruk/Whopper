@@ -184,8 +184,17 @@
       "bases:Create new base": false
     }
   },
-  "active": "6737c24f48af774b",
+  "active": "ea803a0339cf99fe",
   "lastOpenFiles": [
+    "Temp/UnityTempFile-cff958d8c5c622844bb334db4a5259c1",
+    "build/outputs/logs/unity---stop-build.log",
+    "Temp/UnityTempFile-4ff0f0eb0a78d2149acc099695ac66d7",
+    "docs/CA3/perf/overlay-slide.jpg",
+    "docs/CA3/perf/overlay-dining.jpg",
+    "docs/CA3/perf/overlay-window.jpg",
+    "docs/CA3/perf/overlay-kitchen.jpg",
+    "docs/CA3/qa/resume-tests.md",
+    "docs/CA3/perf/perfetto-2026-12-04.md",
     "Temp/Burst/burst-aot5ob0svtb.lkd",
     "Temp/Burst/burst-aot4mpfn4t3.s1v",
     "Temp/Burst/burst-aot4gebmtj0.fyt",
@@ -194,9 +203,6 @@
     "Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.ref.dll",
     "Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.pdb",
     "Library/Bee/artifacts/1300b0aE.dag/Assembly-CSharp.dll",
-    "Temp/ADB-Refresh53738f6e8d8910c4f842a607e8faf84d",
-    "Temp/__Backupscenes/0.backup",
-    "Temp/__Backupscenes",
     "Assets/Textures/Walls/Tiles010_1K-JPG_NormalGL.jpg",
     "Assets/Textures/Walls/Tiles010_1K-JPG_Color.jpg",
     "docs/Journal/CA3-Reflective-Journal.md",
@@ -211,10 +217,6 @@
     "docs/QA/survey.md",
     "docs/store/critique-notes.md",
     "docs/store/icon-48-test.png",
-    "docs/store/_icon48-test.png",
-    "docs/store/launcher-foreground.png",
-    "docs/store/launcher-background.png",
-    "Assets/Art/Icons/launcher-foreground.png",
     "Mobile Game Dev Vault/Labsheets/W12-LabA-LabSheet.md",
     "Mobile Game Dev Vault/Labsheets/W11-LabB-LabSheet.md",
     "Mobile Game Dev Vault/Labsheets/W11-LabA-LabSheet.md",
@@ -229,8 +231,6 @@
     "docs/store/Descriptions.md",
     "docs/dev-journal.md",
     "docs/CA3/store/Listing.md",
-    "docs/CA3/Targets.md",
-    "Mobile Game Dev Vault/Labsheets/W10-LabA-LabSheet.md",
-    "Mobile Game Dev Vault/W10-LabA-LabSheet.md"
+    "docs/CA3/Targets.md"
   ]
 }
